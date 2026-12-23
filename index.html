@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <meta name="description" content="Weekend al Flesslers Lenggries: spa-hotel sulle Alpi bavaresi.">
+  <title>Weekend al Flesslers Lenggries: spa-hotel sulle Alpi bavaresi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #24342d;
+      --muted: #6e7971;
+      --forest: #344c3f;
+      --moss: #8a9a78;
+      --paper: #f4f1e9;
+      --white: #fffefa;
+      --line: #deded2;
+      --serif: "Playfair Display", "URW Bookman", "Palatino Linotype", Georgia, "Times New Roman", serif;
+      --sans: "Manrope", "URW Gothic", "Century Gothic", "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .page-shell {
+      width: min(1160px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .brand { color: var(--forest); }
+    .topbar-note { letter-spacing: .08em; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr .78fr;
+      align-items: center;
+      gap: clamp(36px, 8vw, 108px);
+      padding: clamp(64px, 11vw, 138px) 0 106px;
+    }
+
+    .eyebrow, .section-kicker {
+      margin: 0 0 22px;
+      color: #78866d;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 670px;
+      margin-bottom: 25px;
+      font-family: var(--serif);
+      font-size: clamp(47px, 7vw, 83px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .99;
+    }
+
+    h1 em {
+      color: #73866c;
+      font-weight: 400;
+    }
+
+    .intro {
+      max-width: 425px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 315px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sun {
+      position: absolute;
+      top: 9%;
+      right: 16%;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: #ded8bf;
+    }
+
+    .mountain {
+      position: absolute;
+      bottom: 18%;
+      width: 0;
+      height: 0;
+      border-right: 145px solid transparent;
+      border-bottom: 210px solid #aeb9a0;
+      border-left: 145px solid transparent;
+    }
+
+    .mountain::after {
+      position: absolute;
+      top: 69px;
+      left: -65px;
+      width: 0;
+      height: 0;
+      border-right: 65px solid transparent;
+      border-bottom: 92px solid #f4f1e9;
+      border-left: 65px solid transparent;
+      content: "";
+    }
+
+    .mountain-back {
+      right: 2%;
+      bottom: 15%;
+      transform: scale(.72);
+      border-bottom-color: #899a82;
+    }
+
+    .mountain-back::after { border-bottom-color: #f4f1e9; }
+    .mountain-front { left: 3%; }
+
+    .hill {
+      position: absolute;
+      right: -4%;
+      bottom: 0;
+      left: -4%;
+      height: 106px;
+      border-radius: 50% 50% 0 0 / 33% 33% 0 0;
+      background: #526d57;
+    }
+
+    .hero-caption {
+      position: absolute;
+      right: 0;
+      bottom: -24px;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 14px;
+      font-style: italic;
+    }
+
+    .itinerary {
+      padding: 75px 0 108px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 43px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 0;
+      font-family: var(--serif);
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 400;
+      letter-spacing: -.045em;
+    }
+
+    .date-range {
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 44px;
+    }
+
+    .timeline::before {
+      position: absolute;
+      top: 12px;
+      bottom: 14px;
+      left: 177px;
+      width: 1px;
+      background: var(--line);
+      content: "";
+    }
+
+    .day {
+      position: relative;
+      padding: 0 0 52px;
+    }
+
+    .day:last-child { padding-bottom: 0; }
+
+    .day-label {
+      position: relative;
+      color: var(--forest);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .day-label::after {
+      position: absolute;
+      top: 4px;
+      right: -26px;
+      width: 9px;
+      height: 9px;
+      border: 2px solid var(--paper);
+      border-radius: 50%;
+      background: var(--moss);
+      box-shadow: 0 0 0 1px var(--moss);
+      content: "";
+    }
+
+    .day-content { min-width: 0; }
+
+    .day-content h3 {
+      margin: -5px 0 23px;
+      font-family: var(--serif);
+      font-size: 29px;
+      font-weight: 400;
+      letter-spacing: -.025em;
+    }
+
+    .journey-card {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 18px;
+      padding: 21px 24px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: rgba(255, 254, 250, .56);
+    }
+
+    .station { display: grid; gap: 5px; }
+    .station:last-child { text-align: right; }
+    .station strong { font-size: 16px; font-weight: 650; }
+    .station span, .connection { color: var(--muted); font-size: 13px; }
+    .connection { text-align: center; }
+    .connection .arrow {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--moss);
+      font-size: 20px;
+    }
+
+    .transport-note {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .interlude {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 16px 0;
+      color: #687664;
+      font-family: var(--serif);
+      font-size: 17px;
+      font-style: italic;
+    }
+
+    .interlude::before {
+      width: 25px;
+      height: 1px;
+      background: #9ba58f;
+      content: "";
+    }
+
+    .hotel-card {
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      border-radius: 4px;
+      background: var(--forest);
+      color: #fffefa;
+    }
+
+    .photo {
+      position: relative;
+      min-height: 270px;
+      overflow: hidden;
+      background-color: #c7d0bc;
+      background-image:
+        linear-gradient(160deg, transparent 48%, #8b9d83 48.5% 65%, transparent 65.5%),
+        linear-gradient(28deg, transparent 43%, #71866f 43.5% 63%, transparent 63.5%),
+        linear-gradient(#dce2d4, #bdcbb8);
+      background-position: center;
+      background-size: cover;
+    }
+
+    .photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hotel-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: clamp(25px, 5vw, 54px);
+    }
+
+    .hotel-copy .section-kicker { color: #bdc8b6; }
+    .hotel-copy h3 {
+      margin-bottom: 12px;
+      font-family: var(--serif);
+      font-size: clamp(30px, 4vw, 43px);
+      font-weight: 400;
+      letter-spacing: -.035em;
+    }
+
+    .hotel-copy p {
+      margin-bottom: 25px;
+      color: #d3dbcf;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border: 1px solid rgba(255,255,255,.48);
+      border-radius: 2px;
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 650;
+      text-decoration: none;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .button:hover, .button:focus-visible {
+      background: var(--white);
+      color: var(--forest);
+    }
+
+    .spa-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--white);
+    }
+
+    .spa-carousel {
+      position: relative;
+      overflow: hidden;
+      background: #d4d8cd;
+    }
+
+    .spa-track { display: flex; }
+
+    .spa-slide {
+      flex: 0 0 100%;
+      min-height: 340px;
+    }
+
+    .spa-slide[hidden] { display: none; }
+
+    .carousel-button {
+      position: absolute;
+      top: 50%;
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      transform: translateY(-50%);
+      border: 1px solid rgba(255,255,255,.76);
+      border-radius: 50%;
+      background: rgba(36, 52, 45, .66);
+      color: #fffefa;
+      font: inherit;
+      font-size: 23px;
+      cursor: pointer;
+      transition: background .2s ease;
+    }
+
+    .carousel-button:hover, .carousel-button:focus-visible {
+      background: var(--forest);
+    }
+
+    .carousel-previous { left: 18px; }
+    .carousel-next { right: 18px; }
+
+    .carousel-status {
+      position: absolute;
+      right: 18px;
+      bottom: 16px;
+      padding: 6px 10px;
+      border-radius: 20px;
+      background: rgba(36, 52, 45, .72);
+      color: #fffefa;
+      font-size: 11px;
+      letter-spacing: .08em;
+    }
+
+    .spa-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding: 25px 27px 27px;
+    }
+
+    .spa-details p { margin-bottom: 0; }
+    .spa-included {
+      color: var(--forest);
+      font-family: var(--serif);
+      font-size: 19px;
+    }
+
+    .massage {
+      padding-left: 21px;
+      border-left: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .massage strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .return-leg {
+      margin-bottom: 10px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 254, 250, .45);
+    }
+
+    .return-leg:last-of-type { border-bottom: 0; }
+
+    .return-leg .journey-card {
+      padding: 2px 0;
+      border: 0;
+      background: transparent;
+    }
+
+    .return-leg .train-name {
+      margin-top: 15px;
+      color: var(--forest);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .return-leg .transport-note { margin-top: 5px; }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 25px 0 34px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .08em;
+    }
+
+    @media (max-width: 700px) {
+      .page-shell { width: min(100% - 36px, 560px); }
+      .topbar { min-height: 67px; font-size: 9px; }
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 42px;
+        padding: 70px 0 77px;
+      }
+      .hero-art { min-height: 255px; margin: 0 8px; }
+      .mountain { transform: scale(.84); transform-origin: bottom center; }
+      .mountain-back { transform: scale(.62); }
+      .hero-caption { bottom: -23px; }
+      .itinerary { padding: 59px 0 72px; }
+      .section-heading { display: block; margin-bottom: 36px; }
+      .date-range { margin-top: 12px; }
+      .timeline {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding-left: 25px;
+      }
+      .timeline::before { left: 4px; }
+      .day { padding-bottom: 46px; }
+      .day-label { margin-bottom: 18px; }
+      .day-label::after { right: auto; left: -25px; }
+      .day-content h3 { font-size: 26px; }
+      .journey-card { gap: 10px; padding: 17px 14px; }
+      .station strong { font-size: 14px; }
+      .station span, .connection { font-size: 11px; }
+      .hotel-card { grid-template-columns: 1fr; }
+      .hotel-card .photo { min-height: 230px; }
+      .hotel-copy { padding: 29px 25px 31px; }
+      .spa-slide { min-height: 245px; }
+      .carousel-button { width: 40px; height: 40px; }
+      .spa-details { grid-template-columns: 1fr; gap: 18px; padding: 21px; }
+      .massage { padding: 15px 0 0; border-top: 1px solid var(--line); border-left: 0; }
+      .footer { font-size: 9px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+
+    body {
+      background: #bfe4f2;
+      color: #183149;
+    }
+
+    .page-shell { width: min(780px, calc(100% - 40px)); }
+
+    .topbar {
+      min-height: 58px;
+      padding-top: 10px;
+      border-bottom: 0;
+      color: #597084;
+    }
+
+    .brand { color: #183149; }
+
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding: 22px 0 25px;
+    }
+
+    .hero-art { display: none; }
+    .eyebrow { margin-bottom: 12px; }
+
+    h1 {
+      max-width: 710px;
+      margin-bottom: 12px;
+      font-size: clamp(38px, 6vw, 57px);
+      letter-spacing: -.035em;
+      line-height: 1.05;
+    }
+
+    h1 em { color: #315d78; }
+    .intro { max-width: 620px; font-size: 15px; }
+
+    .itinerary {
+      padding: 12px 0 38px;
+      border-top: 0;
+    }
+
+    .section-heading {
+      align-items: start;
+      margin-bottom: 17px;
+    }
+
+    .section-heading h2 { font-size: 30px; }
+    .section-heading .section-kicker { margin-bottom: 8px; }
+    .date-range { font-size: 12px; }
+
+    .timeline {
+      display: block;
+      padding: 0;
+    }
+
+    .timeline::before { display: none; }
+
+    .day, .day:last-child {
+      margin-bottom: 18px;
+      padding: 22px 24px 25px;
+      border: 1px solid rgba(25, 66, 91, .08);
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 5px 0 rgba(35, 88, 112, .12);
+    }
+
+    .day-label {
+      margin-bottom: 9px;
+      color: #526d80;
+      font-size: 11px;
+    }
+
+    .day-label::after { display: none; }
+
+    .day-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 17px;
+    }
+
+    .day-heading .day-label { margin: 0; }
+    .day-date { margin: 0; color: #617486; font-size: 12px; text-align: right; }
+    .activity-note {
+      margin-top: 14px;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 650;
+      line-height: 1.4;
+    }
+
+    .day-content h3 {
+      margin: 0 0 17px;
+      color: #183149;
+      font-size: 26px;
+    }
+
+    .day-content .spa-heading {
+      margin: 24px 0 13px;
+      color: #183149;
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 400;
+    }
+
+    .day-content .journey-card + .journey-card { margin-top: 15px; }
+
+    .stay-day.day, .stay-day.day:last-child {
+      margin-bottom: 18px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .stay-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 18px;
+    }
+
+    .stay-quadrant {
+      min-width: 0;
+      padding: 18px;
+      border: 1px solid rgba(25, 66, 91, .08);
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 5px 0 rgba(35, 88, 112, .12);
+    }
+
+    .stay-quadrant .photo {
+      min-height: 285px;
+      border-radius: 12px;
+    }
+
+    .hotel-copy { padding: 16px 2px 2px; }
+    .hotel-copy .button { width: 100%; justify-content: center; }
+    .hotel-quadrant { display: flex; flex-direction: column; }
+    .hotel-quadrant .photo { flex: 1; }
+    .hotel-quadrant .hotel-copy { margin-top: auto; }
+    .quadrant-title {
+      margin: 0 0 14px;
+      color: #183149;
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 500;
+    }
+
+    .stay-quadrant .spa-card { overflow: visible; }
+    .spa-details { grid-template-columns: 1fr; gap: 14px; }
+    .massage { padding: 13px 0 0; border-top: 1px solid var(--line); border-left: 0; }
+
+    .journey-card {
+      border-color: #d8e8ee;
+      border-radius: 9px;
+      background: #f8fcfd;
+    }
+
+    .interlude {
+      padding: 15px 0;
+      color: #526d80;
+    }
+
+    .hotel-card {
+      display: block;
+      overflow: hidden;
+      border-radius: 13px;
+      background: #fff;
+      color: #183149;
+    }
+
+    .hotel-card .photo {
+      min-height: 300px;
+      border-radius: 12px;
+    }
+
+    .hotel-copy { padding: 19px 5px 7px; }
+    .hotel-copy .section-kicker { color: #718697; }
+    .hotel-copy h3 { color: #183149; font-size: 32px; }
+    .hotel-copy p { color: #617486; }
+
+    .button {
+      border-color: #28704b;
+      border-radius: 4px;
+      background: #28704b;
+      color: #fff;
+    }
+
+    .button:hover, .button:focus-visible {
+      border-color: #1e5e3d;
+      background: #1e5e3d;
+      color: #fff;
+    }
+
+    .spa-card {
+      border: 0;
+      border-radius: 13px;
+      background: #fff;
+    }
+
+    .spa-carousel { border-radius: 12px; }
+    .spa-slide { min-height: 330px; }
+    .spa-details { padding: 22px 8px 8px; }
+    .spa-included { color: #183149; }
+    .massage { border-color: #d8e8ee; }
+    .massage strong { color: #183149; }
+
+    .return-leg {
+      border-color: #d8e8ee;
+      border-radius: 9px;
+      background: #f8fcfd;
+    }
+
+    .footer {
+      padding: 17px 0 26px;
+      border-color: rgba(25, 66, 91, .18);
+      color: #526d80;
+    }
+
+    @media (max-width: 700px) {
+      .page-shell { width: min(100% - 28px, 560px); }
+      .hero { padding-top: 17px; }
+      .section-heading { display: block; }
+      .date-range { margin-top: 9px; }
+      .day, .day:last-child { padding: 20px 17px 22px; }
+      .activity-note { font-size: 14px; }
+      .hotel-card .photo { min-height: 230px; }
+      .spa-slide { min-height: 245px; }
+    }
+
+    @media (max-width: 760px) {
+      .stay-grid { grid-template-columns: 1fr; }
+      .stay-quadrant .photo { min-height: 260px; }
+    }
+
+    .qr-area { padding: 4px 0 38px; }
+
+    .qr-panel {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 18px 22px;
+      border: 1px solid rgba(25, 66, 91, .08);
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 5px 0 rgba(35, 88, 112, .12);
+    }
+
+    .qr-panel img {
+      display: block;
+      width: 132px;
+      height: 132px;
+      image-rendering: pixelated;
+    }
+
+    .qr-panel h2 {
+      margin: 0 0 10px;
+      color: #183149;
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 500;
+    }
+
+    .qr-panel a { color: #28704b; font-size: 13px; font-weight: 700; }
+
+    @media (max-width: 480px) {
+      .qr-panel { gap: 14px; padding: 15px; }
+      .qr-panel img { width: 100px; height: 100px; }
+      .qr-panel h2 { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="page-shell hero" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Weekend al Flesslers Lenggries: spa-hotel sulle Alpi bavaresi</h1>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="sun"></span>
+        <span class="mountain mountain-back"></span>
+        <span class="mountain mountain-front"></span>
+        <span class="hill"></span>
+        <span class="hero-caption">Verso le montagne</span>
+      </div>
+    </section>
+
+    <section class="page-shell itinerary" aria-label="Itinerario">
+      <div class="timeline">
+        <article class="day">
+          <div class="day-heading">
+            <h2 class="day-label">Andata</h2>
+            <p class="day-date">giovedì 28 gennaio</p>
+          </div>
+          <div class="day-content">
+            <div class="journey-card">
+              <div class="station"><strong>Milano Centrale</strong><span>20:39</span></div>
+              <div class="connection"><span class="arrow">→</span>Frecciarossa</div>
+              <div class="station"><strong>Bologna Centrale</strong><span>21:54</span></div>
+            </div>
+            <div class="journey-card">
+              <div class="station"><strong>Bologna Centrale</strong><span>22:54</span></div>
+              <div class="connection"><span class="arrow">→</span>ÖBB Nightjet</div>
+              <div class="station"><strong>Monaco di Baviera</strong><span>09:29</span></div>
+            </div>
+            <p class="transport-note activity-note">Passeggiata a Monaco</p>
+            <p class="transport-note activity-note">Treno o transfer per l'hotel</p>
+          </div>
+        </article>
+
+        <article class="day stay-day">
+          <div class="day-heading">
+            <h2 class="day-label">Soggiorno</h2>
+            <p class="day-date">venerdì 29 gennaio – domenica 31 gennaio</p>
+          </div>
+          <div class="stay-grid">
+            <section class="stay-quadrant hotel-quadrant" aria-label="Soggiorno">
+              <div class="photo">
+                <img src="hotel.jpg" alt="Esterno del Flesslers Hotel" onerror="this.remove()">
+              </div>
+              <div class="hotel-copy">
+                <a class="button" href="https://flesslers.com/" target="_blank" rel="noopener noreferrer">Apri il sito dell’hotel <span aria-hidden="true">↗</span></a>
+              </div>
+            </section>
+            <section class="stay-quadrant spa-quadrant" aria-label="Spa">
+              <h3 class="quadrant-title">Spa</h3>
+              <div class="spa-card">
+                <div class="spa-carousel" data-carousel aria-label="Foto della spa">
+                  <div class="spa-track">
+                    <div class="photo spa-slide">
+                      <img src="spa-sauna.png?v=2" alt="Sauna in legno con vista sulle montagne" loading="eager" fetchpriority="high">
+                    </div>
+                    <div class="photo spa-slide" hidden>
+                      <img src="spa-relax.jpeg?v=2" alt="Area relax della spa con vista sulle montagne">
+                    </div>
+                  </div>
+                  <button class="carousel-button carousel-previous" type="button" aria-label="Foto spa precedente">‹</button>
+                  <button class="carousel-button carousel-next" type="button" aria-label="Foto spa successiva">›</button>
+                  <span class="carousel-status" aria-live="polite">1 / 2</span>
+                </div>
+                <div class="spa-details">
+                  <p class="spa-included">Accesso alla spa incluso</p>
+                  <p class="massage">Massaggio alla schiena prenotato per domenica mattina ore 10</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </article>
+
+        <article class="day">
+          <div class="day-heading">
+            <h2 class="day-label">Ritorno</h2>
+            <p class="day-date">domenica 31 gennaio</p>
+          </div>
+          <div class="day-content">
+            <p class="transport-note activity-note">Treno o transfer dall'hotel</p>
+            <div class="return-leg">
+              <div class="journey-card">
+                <div class="station"><strong>Monaco di Baviera</strong></div>
+                <div class="connection"><span class="arrow">→</span></div>
+                <div class="station"><strong>Zurigo</strong></div>
+              </div>
+              <div class="train-name">Eurocity</div>
+              <p class="transport-note">(diversi orari disponibili)</p>
+            </div>
+            <p class="transport-note activity-note">Passeggiata a Zurigo</p>
+            <div class="return-leg">
+              <div class="journey-card">
+                <div class="station"><strong>Zurigo</strong></div>
+                <div class="connection"><span class="arrow">→</span></div>
+                <div class="station"><strong>Como</strong></div>
+              </div>
+              <div class="train-name">Eurocity</div>
+              <p class="transport-note">(diversi orari disponibili)</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <section class="page-shell qr-area" aria-label="QR code della pagina">
+    <div class="qr-panel">
+      <img src="qr-code.svg" alt="QR code per aprire questa pagina" width="132" height="132">
+      <div>
+        <h2>QR code della pagina</h2>
+        <a href="qr-code.svg" download>Scarica il QR code</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+      const slides = [...carousel.querySelectorAll(".spa-slide")];
+      const status = carousel.querySelector(".carousel-status");
+      let activeIndex = 0;
+
+      function showSlide(index) {
+        activeIndex = (index + slides.length) % slides.length;
+        slides.forEach((slide, slideIndex) => {
+          const active = slideIndex === activeIndex;
+          slide.hidden = !active;
+          slide.setAttribute("aria-hidden", String(!active));
+        });
+        status.textContent = `${activeIndex + 1} / ${slides.length}`;
+      }
+
+      carousel.querySelector(".carousel-previous").addEventListener("click", () => {
+        showSlide(activeIndex - 1);
+      });
+      carousel.querySelector(".carousel-next").addEventListener("click", () => {
+        showSlide(activeIndex + 1);
+      });
+      showSlide(activeIndex);
+    });
+  </script>
+</body>
+</html>
